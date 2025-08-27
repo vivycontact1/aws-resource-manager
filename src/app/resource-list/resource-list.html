@@ -1,0 +1,13 @@
+<div class="resource-container">
+  <div *ngIf="!resources || resources.length === 0" class="no-resources">
+    No resources found for the selected tags or filters.
+    <br>
+    <span *ngIf="resources === null">Please upload credentials and fetch resources.</span>
+  </div>
+
+  <div *ngFor="let resource of resources" class="resource-card">
+    <div class="resource-arn" matTooltip="{{ resource.ResourceARN }}">ARN: {{ resource.ResourceARN }}</div>
+    <div class="resource-name">Name: {{ resource.Name || 'N/A' }}</div>
+    <div class="resource-owner" *ngIf="resource.OwnerContact">Owner: {{ resource.OwnerContact }}</div>
+  </div>
+</div>

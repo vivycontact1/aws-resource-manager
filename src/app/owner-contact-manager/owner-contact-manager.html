@@ -1,0 +1,24 @@
+<div class="owner-contact-manager-container">
+  <mat-form-field appearance="fill" class="owner-contact-input">
+    <mat-label>Owner Contact</mat-label>
+    <input matInput [formControl]="ownerContactCtrl" [matAutocomplete]="ownerAuto">
+    <mat-autocomplete #ownerAuto="matAutocomplete">
+      <mat-option *ngFor="let contact of filteredOwnerContacts$ | async" [value]="contact">
+        {{ contact }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+  <button mat-flat-button color="primary" (click)="onUpdateOwnerContact()"
+          matTooltip="Update the filter below to reflect your input.">
+    <mat-icon>update</mat-icon> Update Filter
+  </button>
+
+  <div class="active-contact-display">
+    <span class="label">Current Filter: </span>
+    <span class="value">{{ activeOwnerContact || 'None' }}</span>
+    <button mat-raised-button color="accent" (click)="onGetResources()"
+            matTooltip="Fetch resources based on the active Owner Contact filter.">
+      Get Resources
+    </button>
+  </div>
+</div>

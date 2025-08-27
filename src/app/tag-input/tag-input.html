@@ -1,0 +1,22 @@
+<mat-form-field class="chip-list-input">
+  <mat-label>Filter by General Tags</mat-label>
+  <mat-chip-grid #chipGrid aria-label="Tag selection">
+    <mat-chip-row *ngFor="let tag of selectedTags" [removable]="true" (removed)="remove(tag)">
+      {{tag}}
+      <mat-icon matChipRemove>cancel</mat-icon>
+    </mat-chip-row>
+    <input placeholder="Add a tag..."
+           #tagInput
+           [formControl]="tagFormControl"
+           [matChipInputFor]="chipGrid"
+           [matChipInputSeparatorKeyCodes]="[13, 188]"
+           (matChipInputTokenEnd)="add($event)"
+           [matAutocomplete]="auto"
+           matTooltip="Add tags to filter resources (e.g., prod, dev, project-x).">
+  </mat-chip-grid>
+  <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+    <mat-option *ngFor="let tag of filteredAutocompleteTags | async" [value]="tag">
+      {{tag}}
+    </mat-option>
+  </mat-autocomplete>
+</mat-form-field>

@@ -1,0 +1,41 @@
+.owner-contact-manager-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.owner-contact-input {
+  flex-grow: 1;
+  min-width: 250px;
+}
+
+.active-contact-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #e0f2f7;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 0.95em;
+  min-width: 250px;
+}
+
+.active-contact-display .label {
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+.active-contact-display .value {
+  flex-grow: 1;
+  color: #333;
+}
+
+.active-contact-display button {
+  margin-left: auto;
+}

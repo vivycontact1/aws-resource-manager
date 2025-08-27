@@ -1,0 +1,35 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <div class="header-controls">
+    <app-credentials-persistence-toggle></app-credentials-persistence-toggle>
+    <div *ngIf="appErrorMessage" class="app-error-message">
+      {{ appErrorMessage }}
+    </div>
+  </div>
+
+  <ng-container *ngIf="showCredentialInput; else mainAppContent">
+    <app-aws-credentials (credentialsParsed)="onCredentialsParsed($event)"></app-aws-credentials>
+  </ng-container>
+
+  <ng-template #mainAppContent>
+    <div class="filter-section">
+      <app-owner-contact-manager
+        [availableOwnerContacts]="availableOwnerContacts"
+        (ownerContactFilterUpdated)="onOwnerContactFilterUpdated($event)"
+        (getResourcesTriggered)="onGetResourcesTriggered()">
+      </app-owner-contact-manager>
+
+      <app-global-search (searchTermChanged)="onGlobalSearchTermChanged($event)"></app-global-search>
+
+      <app-tag-input
+        [allAvailableTags]="allAvailableTags"
+        [tagFormControl]="tagCtrl"
+        [filteredAutocompleteTags]="filteredAutocompleteTags"
+        (tagsChanged)="onTagsChanged($event)">
+      </app-tag-input>
+    </div>
+
+    <app-resource-list [resources]="filteredResources$ | async"></app-resource-list>
+  </ng-template>
+</div>

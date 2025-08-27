@@ -1,0 +1,13 @@
+<div class="docs-container">
+  <h2>Documentation & Useful Links</h2>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+  <div *ngIf="docLinks$ | async as links">
+    <div *ngIf="links.length === 0 && !errorMessage" class="no-links">No documentation links available.</div>
+    <div class="doc-list">
+      <div *ngFor="let link of links" class="doc-item">
+        <h3><a [href]="link.url" target="_blank" rel="noopener">{{ link.title }}</a></h3>
+        <p *ngIf="link.description">{{ link.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
